@@ -21,7 +21,7 @@ debugging stays in one place.
 
 - `packages/ogpeek` — the pure engine that handles `fetch` · `parse` ·
   `validate`. This is the body of the repo. Single external dependency:
-  `htmlparser2`. Node 22.19+ (development is on Node 24 LTS).
+  `htmlparser2`. Node 22.19+ (development is on Node 26 LTS).
 - `packages/ogpeek-react` — drop-in React components that render the
   engine's results.
 - `packages/ogpeek-extension` — cross-browser MV3 extension that ships the

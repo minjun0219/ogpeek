@@ -36,8 +36,8 @@ msapplication 타일, `application-name` / `theme-color`, JSON-LD 블록)도 같
   `pnpm libs:build` 를 다시 실행하거나 `tsc --watch` 를 같이 띄워라.
 - 엔진의 진입점은 둘이다. 루트 `ogpeek` 은 어디서나 동작하는 parse/validate 이고, `ogpeek/fetch` 는
   Node 친화 fetcher 다. 루트 경로에 Node 전용 모듈을 끌어들이지 마라.
-- 로컬 개발은 **Node 24 LTS** 기준이다(`.nvmrc`). `engines.node` 는 `>=22.19.0` 이지만 새 코드는
-  Node 24 에서만 검증한다.
+- 로컬 개발은 **Node 26 LTS** 기준이다(`.nvmrc`). `engines.node` 는 `>=22.19.0` 이지만 새 코드는
+  Node 26 에서만 검증한다.
 
 ## 원칙
 
@@ -89,7 +89,7 @@ pnpm libs:typecheck         # 두 라이브러리 타입 체크
 pnpm -F ogpeek test         # 엔진 단위 테스트
 pnpm -F @ogpeek/react test  # React 컴포넌트 테스트
 pnpm -F website typecheck   # 데모 사이트 타입 체크 (libs:build 먼저 실행)
-pnpm -F website dev         # 로컬 개발 서버 (Node 24, libs:build 먼저 실행)
+pnpm -F website dev         # 로컬 개발 서버 (Node 26, libs:build 먼저 실행)
 pnpm -F website cf:build    # OpenNext + Workers 번들 (libs:build 먼저 실행)
 pnpm -F website cf:preview  # 로컬 wrangler 미리보기
 pnpm -F website cf:deploy   # 수동 배포 (부트스트랩·긴급용)
