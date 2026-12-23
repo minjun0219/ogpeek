@@ -19,9 +19,9 @@ const HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST;
  *   emitted at build time, it just stays unreferenced.
  * - `defaults: "2025-05-24"` turns the App Router's history-based SPA
  *   navigations into automatic $pageview / $pageleave capture.
- * - Pageviews (and leaves) only, the same as the other apps sharing the
- *   minjun.kim origin and PostHog project: click autocapture (with rage
- *   clicks), heatmaps, dead clicks, web vitals, exception capture, session
+ * - Pageviews (and leaves) and web vitals only, the same as the other apps
+ *   sharing the minjun.kim origin and PostHog project: click autocapture
+ *   (with rage clicks), heatmaps, dead clicks, exception capture, session
  *   replay and surveys are all off here, so a project setting cannot turn
  *   them back on. Custom events (`webmcp_tool_called`) still go through.
  * - `lang` is registered as a super property right after init — before the
@@ -50,7 +50,7 @@ export function PostHogInit({ lang }: { lang: Lang }) {
             autocapture: false,
             capture_heatmaps: false,
             capture_dead_clicks: false,
-            capture_performance: false,
+            capture_performance: { web_vitals: true, network_timing: false },
             capture_exceptions: false,
             disable_session_recording: true,
             disable_surveys: true,
