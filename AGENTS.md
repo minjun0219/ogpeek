@@ -171,7 +171,7 @@ posthog-js 기본값(`us.i.posthog.com`)으로 리버스 프록시를 조용히 
 전까지 ogpeek.dev 는 이벤트를 한 건도 수집하지 못했다.
 
 PostHog 는 minjun.kim origin 의 다른 앱(사이트·mdwire)과 같은 프로젝트·쿠키를 쓰고, 수집 범위도 같게 맞춘다.
-페이지뷰·떠남과 커스텀 이벤트 `webmcp_tool_called` 만 모으고, 클릭 자동 수집·히트맵·dead click·Web Vitals·예외·
+페이지뷰·떠남·Web Vitals 와 커스텀 이벤트 `webmcp_tool_called` 만 모으고, 클릭 자동 수집·히트맵·dead click·예외·
 세션 녹화·설문은 `lib/posthog.tsx` 에서 명시적으로 끈다. full 번들이라 끄지 않으면 프로젝트 설정만으로 다시
 켜진다. 크롤러는 코드가 아니라 PostHog 프로젝트의 "내부·테스트 사용자 제외" 필터로 뺀다.
 
