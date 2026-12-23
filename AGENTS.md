@@ -148,10 +148,11 @@ pnpm check:fix              # biome 자동 수정 (포맷 + 안전한 린트 수
 
 - Next `basePath` 는 `lib/site.ts` 의 `BASE_PATH` 하나에서 나온다. `Link`, `router.push`, 메타데이터 파일
   라우트는 base 를 알아서 붙이지만 날 `<a href>` · `<img src>` · `fetch()` 경로는 `withBase()` 로 붙인다.
-- 옛 호스트(`ogpeek.minjun.dev`, `ogpeek.dev`)는 mdwire 처럼 `minjun.kim/ogpeek/` 로 301 한다.
-  `website/worker.ts`(OpenNext 를 감싸는 워커 엔트리)가 `lib/legacy-redirect.ts` 로 처리하고, 앱 루트의 끝
-  슬래시(`/ogpeek` → `/ogpeek/`)는 `lib/root-slash.ts` 가 맡는다. basePath 밖 경로는 Next 가 라우팅하지
-  않으므로 middleware 로 옮기지 마라.
+- 옛 호스트(`ogpeek.minjun.dev`, `ogpeek.dev`)는 mdwire 처럼 `minjun.kim/ogpeek/` 로 301 한다. DNS 레코드와
+  301 은 각 존이 맡고, 이 워커에는 붙이지 않는다. `wrangler.json` 에 Custom Domain 으로 적으면 이미 있는
+  레코드와 부딪혀 배포가 실패한다. `website/worker.ts`(OpenNext 를 감싸는 워커 엔트리)의
+  `lib/legacy-redirect.ts` 는 호스트를 다시 붙였을 때만 동작한다. 앱 루트의 끝 슬래시(`/ogpeek` → `/ogpeek/`)는
+  `lib/root-slash.ts` 가 맡는다. basePath 밖 경로는 Next 가 라우팅하지 않으므로 middleware 로 옮기지 마라.
 - 경로 · 슬래시 · 리다이렉트 · robots 같은 `minjun.kim/<이름>/` 하위 앱 규칙은 minjun.kim repo 가 정본이다.
 - localStorage 나 쿠키를 새로 쓰면 키에 `ogpeek` 접두사를 붙인다. 같은 origin 을 다른 사이트와 함께 쓴다.
 
