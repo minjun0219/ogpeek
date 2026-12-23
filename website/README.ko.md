@@ -17,9 +17,12 @@ pnpm -F website typecheck
 
 `@opennextjs/cloudflare` 어댑터로 빌드/배포한다. `wrangler.json` 은
 `nodejs_compat` 플래그를 켜둔 상태이고, zone route 로 사이트를 `minjun.kim/ogpeek/`
-(Next `basePath`)에 붙인다. `worker.ts` 가 OpenNext 결과를 감싸서 옛 호스트
-(`ogpeek.minjun.dev`, `ogpeek.dev`)를 `minjun.kim/ogpeek/` 로 301 하고, 앱 루트에
-끝 슬래시를 붙인다. 랜딩 페이지의 마크다운 사본도 `/ogpeek/index.md` · `/ogpeek/ko.md` 에서
+(Next `basePath`)에 붙인다. `worker.ts` 가 OpenNext 결과를 감싸서 앱 루트에 끝
+슬래시를 붙인다. 옛 호스트(`ogpeek.minjun.dev`, `ogpeek.dev`)는 이 워커에 붙이지 않는다.
+각 존이 DNS 레코드를 갖고 `minjun.kim/ogpeek/` 로 301 한다. `wrangler.json` 에 Custom
+Domain 으로 적으면 이미 있는 DNS 레코드와 부딪혀 배포가 실패하니 다시 넣지 마라. 워커
+엔트리에도 그 호스트용 301(`lib/legacy-redirect.ts`)이 남아 있지만, 호스트를 다시 붙였을
+때만 동작한다. 랜딩 페이지의 마크다운 사본도 `/ogpeek/index.md` · `/ogpeek/ko.md` 에서
 응답한다(`lib/landing-markdown.ts`, 페이지와 같은 사전으로 만든다). 페이지는
 `<link rel="alternate" type="text/markdown">` 로 사본을 가리킨다. 페이지 주소(`/ogpeek/`,
 `/ogpeek/ko`)도 `Accept` 가 마크다운을 원하면 사본으로 응답한다. `text/markdown` 이 직접 적혀

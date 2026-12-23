@@ -8,9 +8,7 @@
   "preview_urls": true,
   "routes": [
     { "pattern": "minjun.kim/ogpeek", "zone_name": "minjun.kim" },
-    { "pattern": "minjun.kim/ogpeek/*", "zone_name": "minjun.kim" },
-    { "pattern": "ogpeek.minjun.dev", "custom_domain": true },
-    { "pattern": "ogpeek.dev", "custom_domain": true }
+    { "pattern": "minjun.kim/ogpeek/*", "zone_name": "minjun.kim" }
   ],
   "assets": {
     "directory": ".open-next/assets",

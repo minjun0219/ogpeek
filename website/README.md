@@ -19,9 +19,13 @@ pnpm -F website typecheck
 Built and deployed via the `@opennextjs/cloudflare` adapter. `wrangler.json`
 keeps the `nodejs_compat` flag enabled and mounts the site at
 `minjun.kim/ogpeek/` (Next `basePath`) through zone routes. `worker.ts` wraps
-the OpenNext output: it 301s the former hosts (`ogpeek.minjun.dev`,
-`ogpeek.dev`) to `minjun.kim/ogpeek/` and gives the app root its trailing
-slash. It also serves the landing page as Markdown at `/ogpeek/index.md` and
+the OpenNext output and gives the app root its trailing slash. The former
+hosts (`ogpeek.minjun.dev`, `ogpeek.dev`) are not attached to this worker:
+their own zones hold the DNS records and 301 to `minjun.kim/ogpeek/`. Do not
+list them in `wrangler.json` as custom domains, because the deploy then fails
+on the existing DNS records. The worker entry still carries its own 301 for
+those hosts (`lib/legacy-redirect.ts`), which only runs if one is attached
+again. It also serves the landing page as Markdown at `/ogpeek/index.md` and
 `/ogpeek/ko.md` (`lib/landing-markdown.ts`, built from the page's own
 dictionary); the page points at the copy with
 `<link rel="alternate" type="text/markdown">`. The page URLs (`/ogpeek/`,
