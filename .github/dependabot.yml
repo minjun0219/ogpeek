@@ -1,0 +1,36 @@
+# Patch releases only, once a week, in one pull request. Minor and major
+# updates are taken by hand, where they get read before they land.
+# 패치만 매주 한 번, PR 하나로 받는다. minor 와 major 는 읽고 들이도록 손으로
+# 올린다.
+#
+# A release waits seven days before it is proposed (`cooldown`), so a poisoned
+# one has time to be caught.
+# 새 버전은 배포된 지 7일이 지나야 제안된다(`cooldown`). 악성 버전이 걸러질
+# 시간을 두는 것이다.
+#
+# `allow` and `cooldown` limit version updates alone: once security updates are
+# turned on in the repository settings, they arrive for any semver level and do
+# not wait.
+# `allow` 와 `cooldown` 은 버전 업데이트에만 적용된다. 저장소 설정에서 보안
+# 업데이트를 켜면 semver 단계와 상관없이 기다리지 않고 온다.
+version: 2
+updates:
+  - package-ecosystem: npm
+    # The pnpm workspace root; website/ and packages/* come with it.
+    # pnpm 워크스페이스 루트다. website/ 와 packages/* 가 함께 온다.
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    allow:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-patch
+    groups:
+      patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+    commit-message:
+      prefix: chore(deps)
