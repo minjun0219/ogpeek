@@ -68,7 +68,7 @@
     "react-dom": "19.3.1",
     "rimraf": "^6.1.4",
     "typescript": "5.9.3",
-    "vitest": "2.1.9"
+    "vitest": "4.1.12"
   },
   "publishConfig": {
     "access": "public",
