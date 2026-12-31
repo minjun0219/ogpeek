@@ -17,24 +17,24 @@
   "dependencies": {
     "@ogpeek/react": "workspace:*",
     "ipaddr.js": "2.5.0",
-    "next": "16.5.0",
+    "next": "16.5.3",
     "ogpeek": "workspace:*",
-    "posthog-js": "1.457.5",
+    "posthog-js": "1.457.14",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@next/env": "16.5.0",
-    "@opennextjs/cloudflare": "^1.21.0",
-    "@types/node": "22.20.5",
-    "@types/react": "19.3.3",
+    "@next/env": "16.5.3",
+    "@opennextjs/cloudflare": "^1.21.2",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "autoprefixer": "10.7.1",
-    "postcss": "8.5.34",
+    "postcss": "8.5.35",
     "sharp": "^0.35.5",
     "tailwindcss": "3.4.19",
     "typescript": "5.9.3",
     "vitest": "4.1.12",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.171.1"
   }
 }
